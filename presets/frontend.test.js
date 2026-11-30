@@ -285,6 +285,8 @@ test('defineFrontendConfig runs the rules of one test framework', async () => {
   assert.equal(severity(jestConfig, 'vitest/no-focused-tests'), 0);
   assert.equal(severity(vitestConfig, 'vitest/no-focused-tests'), 2);
   assert.equal(severity(vitestConfig, 'jest/no-focused-tests'), 0);
+  assert.equal(severity(vitestConfig, 'vitest/prefer-called-with'), 0);
+  assert.equal(severity(vitestConfig, 'vitest/prefer-called-exactly-once-with'), 0);
   assert.ok('vi' in vitestConfig.languageOptions.globals);
   assert.ok(!('jest' in vitestConfig.languageOptions.globals));
   assert.throws(() => defineFrontendConfig({testFramework: 'mocha'}), /Unknown testFramework/);
