@@ -112,6 +112,8 @@ export default {
 };
 ```
 
+`recommendedIgnorePatterns` ignores build and test output at any depth: `.next`, `out`, `build`, `dist`, `coverage`, and `next-env.d.ts`. Add only the project-specific patterns.
+
 The package types the import, so `oxfmt.config.ts` can stay in the TypeScript project.
 
 ## Remote Mutations

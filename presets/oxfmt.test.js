@@ -13,6 +13,13 @@ test('the oxfmt config keeps the Shelf formatting options', () => {
   });
 });
 
-test('the oxfmt config ignores coverage output', () => {
-  assert.deepEqual(recommendedIgnorePatterns, ['coverage/**']);
+test('the oxfmt config ignores build and test output', () => {
+  assert.deepEqual(recommendedIgnorePatterns, [
+    '**/.next/**',
+    '**/out/**',
+    '**/build/**',
+    '**/dist/**',
+    '**/coverage/**',
+    '**/next-env.d.ts',
+  ]);
 });
