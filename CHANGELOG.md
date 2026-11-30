@@ -1,3 +1,7 @@
+## 10.0.1
+
+- Disable `vitest/prefer-called-exactly-once-with`. Its fix changes `toHaveBeenCalledOnce()` to `toHaveBeenCalledExactlyOnceWith()`, which also checks that the call has no arguments. This breaks tests that do not check the arguments.
+
 ## 10.0.0
 
 - **Breaking:** remove `recommendedIgnorePatterns` from `oxfmt.js`. Oxfmt reads `.gitignore`, which already ignores build and test output. Remove `...recommendedIgnorePatterns` from the project Oxfmt config.

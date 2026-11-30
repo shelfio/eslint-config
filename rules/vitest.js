@@ -28,4 +28,6 @@ export default {
   'vitest/require-to-throw-message': 'warn',
   'vitest/valid-title': 'error',
   'vitest/no-conditional-expect': 'off',
+  // Its fix changes `toHaveBeenCalledOnce()` to a check for a call without arguments.
+  'vitest/prefer-called-exactly-once-with': 'off',
 };
