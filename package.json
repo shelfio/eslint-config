@@ -20,8 +20,7 @@
     "lint:ci": "oxfmt --check && eslint .",
     "lint:profile": "node scripts/profile-eslint.mjs",
     "inspect-config": "eslint-config-inspector --config frontend.js",
-    "inspect-config:build": "eslint-config-inspector build --config frontend.js --outDir .eslint-config-inspector",
-    "audit:rules": "node scripts/audit-rules.mjs"
+    "inspect-config:build": "eslint-config-inspector build --config frontend.js --outDir .eslint-config-inspector"
   },
   "files": [
     "common",

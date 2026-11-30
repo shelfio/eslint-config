@@ -139,20 +139,16 @@ const {trigger: save, isMutating: isSaving} = useSWRMutation('save-content', () 
 
 Local UI state and asynchronous work that does not call a remote API remain valid.
 
-## Rule audit and profiling
+## Rule inspection and profiling
 
 ```sh
 pnpm inspect-config
 pnpm inspect-config:build
-pnpm audit:rules --json /tmp/frontend-rule-audit.json
 ```
 
 The pinned ESLint inspector shows which named module enables or overrides each
-rule. The audit checks representative source, test, type, page and config paths
-for enabled/deprecated rules, core/TypeScript extension duplicates, and accidental
-type-aware TypeScript rules. It fails on those problems.
-Repeated declarations of the same ID merge into one rule; similar rules from
-different plugins need source/fixture review before removing either.
+rule.
+
 The frontend preset does not load `@stylistic` or enforce Jest
 blank-line padding. Oxfmt owns whitespace formatting; the former custom blank-line
 grouping requirements are intentionally removed. Import ordering remains an ESLint
@@ -177,7 +173,7 @@ comparisons. Use repeated fresh processes over identical input files and compare
 medians. React Compiler work is shared, so its first enabled rule absorbs most of
 the group's timing. Disabling only that rule moves the cost to another rule.
 
-The developer-only profiler and audit documents are not part of the published package.
+The profiler is not part of the published package.
 
 ## Publish
 
