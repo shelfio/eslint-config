@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import tsEslint from 'typescript-eslint';
 import {RuleTester} from 'eslint';
-import frontend from '../frontend.js';
+import frontend from '../presets/frontend.js';
 import {preferSWRMutationRule} from './prefer-swr-mutation.js';
 
 const enablesRule = config =>

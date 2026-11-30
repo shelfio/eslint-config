@@ -8,5 +8,5 @@
     "target": "ESNext",
     "skipLibCheck": true
   },
-  "include": ["plugins/**/*.js", "frontend.js"]
+  "include": ["plugins/**/*.js", "presets/frontend.js"]
 }

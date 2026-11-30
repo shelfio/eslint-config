@@ -1,4 +1,4 @@
-import typescriptConfig from './typescript.js';
+import typescriptConfig from './presets/typescript.js';
 
 export default [
   {ignores: ['.eslint-config-inspector/**']},

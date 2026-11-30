@@ -1,14 +1,14 @@
 import node from 'eslint-plugin-n';
 import tsEslint from 'typescript-eslint';
 import shelfNoLodash from 'eslint-plugin-shelf-no-need-lodash-methods';
-import typeAssertionRules from './rules/consistent-type-assertions.js';
-import consistentTypeImports from './rules/consistent-type-imports.js';
-import youDontNeedLodash from './rules/you-dont-need-lodash.js';
-import typescriptRules from './rules/typescript.js';
-import restrictedPackages from './rules/restricted-packages-import.js';
-import {commonPlugins, commonRules, jestConfig, lodashConfig} from './common/shared.js';
-import env from './common/env.js';
-import overrides from './common/overrides.js';
+import typeAssertionRules from '../rules/consistent-type-assertions.js';
+import consistentTypeImports from '../rules/consistent-type-imports.js';
+import youDontNeedLodash from '../rules/you-dont-need-lodash.js';
+import typescriptRules from '../rules/typescript.js';
+import restrictedPackages from '../rules/restricted-packages-import.js';
+import {commonPlugins, commonRules, jestConfig, lodashConfig} from '../common/shared.js';
+import env from '../common/env.js';
+import overrides from '../common/overrides.js';
 
 export default [
   lodashConfig,

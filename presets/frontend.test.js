@@ -5,9 +5,9 @@ import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {ESLint} from 'eslint';
+import compiler, {compilerRules} from '../plugins/react-compiler.js';
+import {infrastructureRules, typeServiceRules} from '../plugins/sonar.js';
 import frontend, {defaultTestFramework, defineFrontendConfig} from './frontend.js';
-import compiler, {compilerRules} from './plugins/react-compiler.js';
-import {infrastructureRules, typeServiceRules} from './plugins/sonar.js';
 
 const createESLint = (config = frontend) =>
   new ESLint({
@@ -250,7 +250,7 @@ test('frontend ignores build and test output', async () => {
 });
 
 test('frontend allows trusted HTML and Testing Library gaps where they do not apply', async () => {
-  const eslint = new ESLint({overrideConfigFile: 'frontend.js'});
+  const eslint = new ESLint({overrideConfigFile: 'presets/frontend.js'});
   const test = await eslint.calculateConfigForFile('src/a.test.tsx');
   const e2e = await eslint.calculateConfigForFile('playwright/tests/a.spec.ts');
   const jestConfig = await eslint.calculateConfigForFile('jest.config.js');

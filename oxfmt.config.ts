@@ -1,4 +1,4 @@
-import baseConfig, {recommendedIgnorePatterns} from './oxfmt.js';
+import baseConfig, {recommendedIgnorePatterns} from './presets/oxfmt.js';
 
 export default {
   ...baseConfig,

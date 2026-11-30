@@ -18,19 +18,27 @@
     "prepare": "husky",
     "lint": "oxfmt && eslint . --fix",
     "lint:ci": "oxfmt --check && eslint .",
-    "inspect-config": "eslint-config-inspector --config frontend.js",
-    "inspect-config:build": "eslint-config-inspector build --config frontend.js --outDir .eslint-config-inspector"
+    "inspect-config": "eslint-config-inspector --config presets/frontend.js",
+    "inspect-config:build": "eslint-config-inspector build --config presets/frontend.js --outDir .eslint-config-inspector"
   },
   "files": [
     "common",
-    "rules",
-    "frontend.js",
-    "typescript.js",
     "plugins",
-    "oxfmt.js",
-    "oxfmt.d.ts"
+    "presets",
+    "rules",
+    "!**/*.test.js"
   ],
-  "main": "typescript.js",
+  "main": "presets/typescript.js",
+  "exports": {
+    ".": "./presets/typescript.js",
+    "./typescript.js": "./presets/typescript.js",
+    "./frontend.js": "./presets/frontend.js",
+    "./oxfmt.js": {
+      "types": "./presets/oxfmt.d.ts",
+      "default": "./presets/oxfmt.js"
+    },
+    "./package.json": "./package.json"
+  },
   "keywords": [
     "eslint",
     "eslintconfig",

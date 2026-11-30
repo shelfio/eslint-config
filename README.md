@@ -31,7 +31,7 @@ export default frontend;
 ```
 
 The preset is composed from named modules in `plugins/`: ESLint, TypeScript,
-Lodash, imports, Jest or Vitest, React, Testing Library, Sonar, and Shelf rules. Each module owns its rules and file overrides. `frontend.js` is
+Lodash, imports, Jest or Vitest, React, Testing Library, Sonar, and Shelf rules. Each module owns its rules and file overrides. The entrypoints are in `presets/`, and the package exports them as `typescript.js`, `frontend.js`, and `oxfmt.js`. `frontend.js` is
 the entrypoint for frontend projects using JavaScript or TypeScript.
 
 This ESLint 10 preset matches JavaScript and TypeScript source files, detects React,
@@ -109,7 +109,7 @@ export default {
 };
 ```
 
-`oxfmt.d.ts` types the import, so `oxfmt.config.ts` can stay in the TypeScript project.
+The package types the import, so `oxfmt.config.ts` can stay in the TypeScript project.
 
 ## Remote Mutations
 
