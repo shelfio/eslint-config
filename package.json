@@ -18,8 +18,7 @@
     "prepare": "husky",
     "lint": "oxfmt && eslint . --fix",
     "lint:ci": "oxfmt --check && eslint .",
-    "inspect-config": "eslint-config-inspector --config presets/frontend.js",
-    "inspect-config:build": "eslint-config-inspector build --config presets/frontend.js --outDir .eslint-config-inspector"
+    "inspect-config": "npx @eslint/config-inspector@3.5.0 --config presets/frontend.js"
   },
   "files": [
     "common",
@@ -68,7 +67,6 @@
     "typescript-eslint": "8.72.2"
   },
   "devDependencies": {
-    "@eslint/config-inspector": "3.5.0",
     "eslint": "10.14.0",
     "husky": "9.1.7",
     "knip": "6.45.1",

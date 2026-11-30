@@ -143,10 +143,9 @@ Local UI state and asynchronous work that does not call a remote API remain vali
 
 ```sh
 pnpm inspect-config
-pnpm inspect-config:build
 ```
 
-The pinned ESLint inspector shows which named module enables or overrides each
+`npx` runs the pinned ESLint inspector without installing it. The inspector shows which named module enables or overrides each
 rule.
 
 The frontend preset does not load `@stylistic` or enforce Jest
