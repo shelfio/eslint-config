@@ -18,7 +18,6 @@
     "prepare": "husky",
     "lint": "oxfmt && eslint . --fix",
     "lint:ci": "oxfmt --check && eslint .",
-    "lint:profile": "node scripts/profile-eslint.mjs",
     "inspect-config": "eslint-config-inspector --config frontend.js",
     "inspect-config:build": "eslint-config-inspector build --config frontend.js --outDir .eslint-config-inspector"
   },

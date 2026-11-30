@@ -139,7 +139,7 @@ const {trigger: save, isMutating: isSaving} = useSWRMutation('save-content', () 
 
 Local UI state and asynchronous work that does not call a remote API remain valid.
 
-## Rule inspection and profiling
+## Rule inspection
 
 ```sh
 pnpm inspect-config
@@ -153,27 +153,6 @@ The frontend preset does not load `@stylistic` or enforce Jest
 blank-line padding. Oxfmt owns whitespace formatting; the former custom blank-line
 grouping requirements are intentionally removed. Import ordering remains an ESLint
 policy until consumers configure equivalent Oxfmt sorting.
-
-From this repository checkout:
-
-```sh
-pnpm lint:profile --cwd /path/to/app --output /tmp/frontend-profile.json
-pnpm lint:profile --cwd /path/to/app --no-stats --output /tmp/frontend-wall-time.json
-```
-
-Use `--config /path/to/preset.js` to compare another preset. Use
-`--consumer /path/to/app/eslint.config.mjs` to retain app overrides while replacing
-its leading Shelf preset import in memory. This option supports a self-contained
-flat config with one Shelf preset spread first; it does not modify the app.
-
-Profiles never fix files or use an ESLint result cache. They record existing lint
-failures instead of stopping at them. Default profiles include per-file parse time
-and per-rule time; `--no-stats` removes instrumentation overhead for wall-time
-comparisons. Use repeated fresh processes over identical input files and compare
-medians. React Compiler work is shared, so its first enabled rule absorbs most of
-the group's timing. Disabling only that rule moves the cost to another rule.
-
-The profiler is not part of the published package.
 
 ## Publish
 
