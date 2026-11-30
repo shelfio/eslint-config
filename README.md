@@ -17,42 +17,99 @@ The ESLint configs leave formatting to Oxfmt. Use them together with the Oxfmt c
 ### Backend
 
 ```js
-import tsConfig from '@shelf/eslint-config/typescript-no-prettier.js';
+import tsConfig from '@shelf/eslint-config/typescript.js';
 
 export default [...tsConfig];
 ```
 
+The preset is composed from named modules in `plugins/backend/`: Lodash, TypeScript,
+JavaScript, imports, stylistic, and Jest.
+
 ### Frontend
 
 ```js
-import feTsConfig from '@shelf/eslint-config/frontend-typescript-no-prettier.js';
+import frontend from '@shelf/eslint-config/frontend.js';
 
-export default [
-  ...feTsConfig,
-  {
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
-  },
-];
+export default frontend;
 ```
+
+The preset is composed from named modules in `plugins/frontend/`: ESLint, TypeScript,
+Lodash, imports, Jest or Vitest, React, Testing Library, Sonar, and Shelf rules. Each module owns its rules and file overrides. The entrypoints are in `presets/`, and the package exports them as `typescript.js`, `frontend.js`, and `oxfmt.js`. `frontend.js` is
+the entrypoint for frontend projects using JavaScript or TypeScript.
+
+This ESLint 10 preset matches JavaScript and TypeScript source files, detects React,
+and keeps formatting separate. Run Oxfmt and the TypeScript checker as separate checks.
+It uses the TypeScript syntax parser without building a TypeScript type graph.
+
+typescript-eslint does not support TypeScript 7. This package installs TypeScript 6
+as `@typescript/typescript6` for typescript-eslint, so your project can use TypeScript 7
+for its own checker. With pnpm, typescript-eslint resolves its `typescript` peer from
+this package. Plugins that your project installs itself still resolve TypeScript from
+your project.
+
+The default keeps Rules of Hooks and exhaustive dependency checks. React Compiler
+diagnostics perform another parse and compiler analysis; enable them explicitly when needed:
+
+```js
+import frontend, {reactCompiler} from '@shelf/eslint-config/frontend.js';
+
+export default [...frontend, reactCompiler];
+```
+
+#### Jest or Vitest
+
+`frontend.js` runs the Vitest rules (`@vitest/eslint-plugin`) when the
+`package.json` in the current directory has `vitest` in `dependencies` or
+`devDependencies`. Otherwise, it runs the Jest rules. `typescript.js` always runs
+the Jest rules.
+
+When ESLint runs from another directory, such as the root of a monorepo, set the
+test framework explicitly:
+
+```js
+import {defineFrontendConfig} from '@shelf/eslint-config/frontend.js';
+
+export default defineFrontendConfig({testFramework: 'vitest'});
+```
+
+Add app-specific ignores and genuine policy exceptions after the preset. Consumer
+overrides win, so remove obsolete compiler-rule `off` overrides when enabling the compiler.
+Test-specific analysis runs in test/mock files. Test filename suffixes are
+`.test`, `.spec`, `_test`, and `_spec`; names such as `useConnectionTest.tsx` stay
+in production scope. Production JSX retains the `consistent-data-testid` naming
+check. Custom test directory conventions can opt rules back in through a file-scoped
+override.
+
+The preset excludes AWS/CDK infrastructure checks and 28 Sonar rules that do nothing
+without a TypeScript program. Use a separate appropriate configuration for infrastructure
+code. Adding type-aware linting later requires an explicit rule review; do not assume
+these disabled rules reactivate when setting `projectService`.
+
+The frontend preset omits Sonar's `no-dead-store` and `no-redundant-assignments`
+data-flow checks, plus the core `no-useless-assignment` check that ESLint 10
+recommends. `@typescript-eslint/no-unused-vars` owns unused variables and
+imports; `no-var` owns variable declaration policy. Their Sonar counterparts are
+disabled. These checks cover type files and JavaScript configs too; the old blanket
+unused-variable exemption for `types.ts` and `types/**` does not apply to this preset.
+Consumer overrides can still add deliberate exceptions.
+
+### Migrate from 9.x
+
+- `typescript-no-prettier.js` is now `typescript.js`. The rules do not change.
+- `frontend-typescript-no-prettier.js` and `base-no-prettier.js` are removed. Use
+  `frontend.js`. To keep the React Compiler diagnostics, add `reactCompiler`.
 
 ## Oxfmt
 
 Install `oxfmt`, and add an `oxfmt.config.ts` that extends the shared config:
 
 ```ts
-import baseConfig, {recommendedIgnorePatterns} from '@shelf/eslint-config/oxfmt.js';
-
-export default {
-  ...baseConfig,
-  ignorePatterns: [...recommendedIgnorePatterns],
-};
+export {default} from '@shelf/eslint-config/oxfmt.js';
 ```
 
-`oxfmt.d.ts` types the import, so `oxfmt.config.ts` can stay in the TypeScript project.
+Oxfmt reads `.gitignore`, so it does not format build and test output. To ignore other files, spread the config and add `ignorePatterns`.
+
+The package types the import, so `oxfmt.config.ts` can stay in the TypeScript project.
 
 ## Remote Mutations
 
@@ -81,6 +138,20 @@ const {trigger: save, isMutating: isSaving} = useSWRMutation('save-content', () 
 ```
 
 Local UI state and asynchronous work that does not call a remote API remain valid.
+
+## Rule inspection
+
+```sh
+pnpm inspect-config
+```
+
+`npx` runs the pinned ESLint inspector without installing it. The inspector shows which named module enables or overrides each
+rule.
+
+The frontend preset does not load `@stylistic` or enforce Jest
+blank-line padding. Oxfmt owns whitespace formatting; the former custom blank-line
+grouping requirements are intentionally removed. Import ordering remains an ESLint
+policy until consumers configure equivalent Oxfmt sorting.
 
 ## Publish
 

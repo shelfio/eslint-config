@@ -1,5 +1,3 @@
-export const recommendedIgnorePatterns = ['coverage/**'];
-
 const config = {
   printWidth: 100,
   singleQuote: true,

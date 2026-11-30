@@ -1,13 +1,3 @@
-import typescriptConfig from './typescript-no-prettier.js';
+import typescriptConfig from './presets/typescript.js';
 
-const config = typescriptConfig.map(conf => {
-  return {
-    ...conf,
-    rules: {
-      ...conf.rules,
-      'jest/no-deprecated-functions': 'off',
-    },
-  };
-});
-
-export default config;
+export default [...typescriptConfig, {rules: {'jest/no-deprecated-functions': 'off'}}];
