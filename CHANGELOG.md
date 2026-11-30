@@ -1,6 +1,6 @@
 ## 10.0.1
 
-- Disable `vitest/prefer-called-exactly-once-with`. Its fix changes `toHaveBeenCalledOnce()` to `toHaveBeenCalledExactlyOnceWith()`, which also checks that the call has no arguments. This breaks tests that do not check the arguments.
+- Disable `vitest/prefer-called-with` and `vitest/prefer-called-exactly-once-with`. Their fixes change `toHaveBeenCalled()` and `toHaveBeenCalledOnce()` to `toHaveBeenCalledWith()` and `toHaveBeenCalledExactlyOnceWith()`, which also check that the call has no arguments. `eslint --fix` then breaks tests that call the mock with arguments. `jest/prefer-called-with` does not change, because it has no fix.
 
 ## 10.0.0
 

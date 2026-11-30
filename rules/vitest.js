@@ -22,12 +22,13 @@ export default {
   'vitest/no-standalone-expect': 'warn',
   'vitest/no-done-callback': 'error',
   'vitest/no-test-return-statement': 'warn',
-  'vitest/prefer-called-with': 'warn',
   'vitest/prefer-spy-on': 'warn',
   'vitest/prefer-todo': 'warn',
   'vitest/require-to-throw-message': 'warn',
   'vitest/valid-title': 'error',
   'vitest/no-conditional-expect': 'off',
-  // Its fix changes `toHaveBeenCalledOnce()` to a check for a call without arguments.
+  // Their fixes change `toHaveBeenCalled()` and `toHaveBeenCalledOnce()` to checks for a call
+  // without arguments, which breaks tests that call the mock with arguments.
+  'vitest/prefer-called-with': 'off',
   'vitest/prefer-called-exactly-once-with': 'off',
 };
