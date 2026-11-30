@@ -1,6 +1,6 @@
 ## 10.0.0
 
-- `recommendedIgnorePatterns` of `oxfmt.js` also ignores `.next`, `out`, `build`, `dist`, and `next-env.d.ts`, at any depth. Remove these patterns from the project Oxfmt config.
+- **Breaking:** remove `recommendedIgnorePatterns` from `oxfmt.js`. Oxfmt reads `.gitignore`, which already ignores build and test output. Remove `...recommendedIgnorePatterns` from the project Oxfmt config.
 - `typescript.js` is composed from named modules in `plugins/backend/`, as `frontend.js` is from `plugins/frontend/`. The effective rules do not change.
 - **Breaking:** the package has an `exports` map. Import only `@shelf/eslint-config`, `/typescript.js`, `/frontend.js`, and `/oxfmt.js`; other files are private.
 - `frontend.js` runs the Vitest rules when the project depends on `vitest`, and the Jest rules otherwise. `defineFrontendConfig({testFramework})` sets the test framework explicitly.

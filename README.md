@@ -104,15 +104,10 @@ Consumer overrides can still add deliberate exceptions.
 Install `oxfmt`, and add an `oxfmt.config.ts` that extends the shared config:
 
 ```ts
-import baseConfig, {recommendedIgnorePatterns} from '@shelf/eslint-config/oxfmt.js';
-
-export default {
-  ...baseConfig,
-  ignorePatterns: [...recommendedIgnorePatterns],
-};
+export {default} from '@shelf/eslint-config/oxfmt.js';
 ```
 
-`recommendedIgnorePatterns` ignores build and test output at any depth: `.next`, `out`, `build`, `dist`, `coverage`, and `next-env.d.ts`. Add only the project-specific patterns.
+Oxfmt reads `.gitignore`, so it does not format build and test output. To ignore other files, spread the config and add `ignorePatterns`.
 
 The package types the import, so `oxfmt.config.ts` can stay in the TypeScript project.
 

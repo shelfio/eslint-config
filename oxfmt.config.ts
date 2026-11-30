@@ -1,7 +1,7 @@
-import baseConfig, {recommendedIgnorePatterns} from './presets/oxfmt.js';
+import baseConfig from './presets/oxfmt.js';
 
 export default {
   ...baseConfig,
   // The style guide's "Wrong" code blocks intentionally show bad formatting.
-  ignorePatterns: [...recommendedIgnorePatterns, 'docs/style-guide.md'],
+  ignorePatterns: ['docs/style-guide.md'],
 };
