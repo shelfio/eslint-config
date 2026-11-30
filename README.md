@@ -22,6 +22,9 @@ import tsConfig from '@shelf/eslint-config/typescript.js';
 export default [...tsConfig];
 ```
 
+The preset is composed from named modules in `plugins/backend/`: Lodash, TypeScript,
+JavaScript, imports, stylistic, and Jest.
+
 ### Frontend
 
 ```js
@@ -30,7 +33,7 @@ import frontend from '@shelf/eslint-config/frontend.js';
 export default frontend;
 ```
 
-The preset is composed from named modules in `plugins/`: ESLint, TypeScript,
+The preset is composed from named modules in `plugins/frontend/`: ESLint, TypeScript,
 Lodash, imports, Jest or Vitest, React, Testing Library, Sonar, and Shelf rules. Each module owns its rules and file overrides. The entrypoints are in `presets/`, and the package exports them as `typescript.js`, `frontend.js`, and `oxfmt.js`. `frontend.js` is
 the entrypoint for frontend projects using JavaScript or TypeScript.
 

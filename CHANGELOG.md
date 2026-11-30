@@ -1,5 +1,6 @@
 ## 10.0.0
 
+- `typescript.js` is composed from named modules in `plugins/backend/`, as `frontend.js` is from `plugins/frontend/`. The effective rules do not change.
 - **Breaking:** the package has an `exports` map. Import only `@shelf/eslint-config`, `/typescript.js`, `/frontend.js`, and `/oxfmt.js`; other files are private.
 - `frontend.js` runs the Vitest rules when the project depends on `vitest`, and the Jest rules otherwise. `defineFrontendConfig({testFramework})` sets the test framework explicitly.
 - **Breaking:** remove `frontend-typescript-no-prettier.js` and `base-no-prettier.js`. Use `frontend.js`. To keep the React Compiler diagnostics, add `reactCompiler`.

@@ -1,7 +1,7 @@
 import {fixupPluginRules} from '@eslint/compat';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
-import {sourceFiles, testFiles} from '../common/files.js';
+import {sourceFiles, testFiles} from '../../common/files.js';
 
 // TypeScript types the props, and Shelf frontends use function components, so
 // class-only checks only cost time.

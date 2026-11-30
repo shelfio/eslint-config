@@ -1,6 +1,6 @@
 import vitestPlugin from '@vitest/eslint-plugin';
-import {testFiles} from '../common/files.js';
-import vitestRules from '../rules/vitest.js';
+import {testFiles} from '../../common/files.js';
+import vitestRules from '../../rules/vitest.js';
 
 export default {
   name: 'shelf/vitest',

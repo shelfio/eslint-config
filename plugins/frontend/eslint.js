@@ -1,7 +1,7 @@
 import eslint from '@eslint/js';
-import {sourceFiles} from '../common/files.js';
-import globals from '../common/globals.js';
-import preferEs6 from '../rules/prefer-es6.js';
+import {sourceFiles} from '../../common/files.js';
+import globals from '../../common/globals.js';
+import preferEs6 from '../../rules/prefer-es6.js';
 
 export default [
   {name: 'shelf/javascript/recommended', files: sourceFiles, ...eslint.configs.recommended},

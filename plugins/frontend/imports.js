@@ -1,10 +1,10 @@
 import {fixupPluginRules} from '@eslint/compat';
 import importPlugin from 'eslint-plugin-import';
 import barrelFiles from 'eslint-plugin-barrel-files';
-import {sourceFiles} from '../common/files.js';
-import importOrder from '../rules/import-order.js';
-import sortImports from '../rules/sort-imports.js';
-import restrictedPackages from '../rules/restricted-packages-import.js';
+import {sourceFiles} from '../../common/files.js';
+import importOrder from '../../rules/import-order.js';
+import sortImports from '../../rules/sort-imports.js';
+import restrictedPackages from '../../rules/restricted-packages-import.js';
 
 export default [
   {

@@ -1,7 +1,7 @@
 import {defineConfig} from 'eslint/config';
 import tseslint from 'typescript-eslint';
-import {sourceFiles, testFiles} from '../common/files.js';
-import consistentTypeImports from '../rules/consistent-type-imports.js';
+import {sourceFiles, testFiles} from '../../common/files.js';
+import consistentTypeImports from '../../rules/consistent-type-imports.js';
 
 export default defineConfig(
   {name: 'shelf/typescript/recommended', files: sourceFiles, extends: tseslint.configs.recommended},

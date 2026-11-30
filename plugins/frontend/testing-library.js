@@ -1,5 +1,5 @@
 import testingLibrary from 'eslint-plugin-testing-library';
-import {sourceFiles, testFiles, testIdPattern} from '../common/files.js';
+import {sourceFiles, testFiles, testIdPattern} from '../../common/files.js';
 
 export default [
   {

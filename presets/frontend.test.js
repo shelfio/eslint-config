@@ -5,8 +5,8 @@ import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {ESLint} from 'eslint';
-import compiler, {compilerRules} from '../plugins/react-compiler.js';
-import {infrastructureRules, typeServiceRules} from '../plugins/sonar.js';
+import compiler, {compilerRules} from '../plugins/frontend/react-compiler.js';
+import {infrastructureRules, typeServiceRules} from '../plugins/frontend/sonar.js';
 import frontend, {defaultTestFramework, defineFrontendConfig} from './frontend.js';
 
 const createESLint = (config = frontend) =>

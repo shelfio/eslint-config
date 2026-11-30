@@ -1,6 +1,6 @@
 import jestPlugin from 'eslint-plugin-jest';
-import {testFiles} from '../common/files.js';
-import jestRules from '../rules/jest.js';
+import {testFiles} from '../../common/files.js';
+import jestRules from '../../rules/jest.js';
 
 export default {
   name: 'shelf/jest',

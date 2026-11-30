@@ -1,6 +1,6 @@
-import {sourceFiles, testFiles} from '../common/files.js';
-import preferSWRMutation, {swrMutationPlugin} from '../rules/prefer-swr-mutation.js';
-import noTestidOnlyTests, {testidOnlyTestsPlugin} from '../rules/no-testid-only-tests.js';
+import {sourceFiles, testFiles} from '../../common/files.js';
+import preferSWRMutation, {swrMutationPlugin} from '../../rules/prefer-swr-mutation.js';
+import noTestidOnlyTests, {testidOnlyTestsPlugin} from '../../rules/no-testid-only-tests.js';
 
 export default [
   {

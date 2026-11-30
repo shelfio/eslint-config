@@ -1,6 +1,6 @@
 import sonarjs from 'eslint-plugin-sonarjs';
-import {sourceFiles, testFiles} from '../common/files.js';
-import comments from '../rules/comments.js';
+import {sourceFiles, testFiles} from '../../common/files.js';
+import comments from '../../rules/comments.js';
 
 // These rules have no syntax fallback when parserServices.program is absent.
 export const typeServiceRules = [
