@@ -1,3 +1,7 @@
+## 10.0.3
+
+- Let `vitest/valid-expect` take a failure message as the second argument: `expect(value, message)`.
+
 ## 10.0.2
 
 - Disable `vitest/prefer-lowercase-title` and `jest/prefer-lowercase-title`. A test title often starts with the name of the component under test, such as `describe('CoverPreview')`.
