@@ -12,7 +12,8 @@ export default {
       assertFunctionNames: ['expect'],
     },
   ],
-  'jest/prefer-lowercase-title': 'error',
+  // A title often starts with the name of the component under test, such as `describe('CoverPreview')`.
+  'jest/prefer-lowercase-title': 'off',
   'jest/no-commented-out-tests': 'error',
   'jest/no-duplicate-hooks': 'error',
   'jest/no-export': 'error',
