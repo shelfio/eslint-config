@@ -287,6 +287,8 @@ test('defineFrontendConfig runs the rules of one test framework', async () => {
   assert.equal(severity(vitestConfig, 'jest/no-focused-tests'), 0);
   assert.equal(severity(vitestConfig, 'vitest/prefer-called-with'), 0);
   assert.equal(severity(vitestConfig, 'vitest/prefer-called-exactly-once-with'), 0);
+  assert.equal(severity(vitestConfig, 'vitest/prefer-lowercase-title'), 0);
+  assert.equal(severity(jestConfig, 'jest/prefer-lowercase-title'), 0);
   assert.ok('vi' in vitestConfig.languageOptions.globals);
   assert.ok(!('jest' in vitestConfig.languageOptions.globals));
   assert.throws(() => defineFrontendConfig({testFramework: 'mocha'}), /Unknown testFramework/);
@@ -307,6 +309,5 @@ describe('Suite', () => {
     defineFrontendConfig({testFramework: 'vitest'})
   );
 
-  assert.ok(rules.includes('vitest/prefer-lowercase-title'));
   assert.ok(rules.includes('vitest/consistent-test-it'));
 });

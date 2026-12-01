@@ -13,7 +13,8 @@ export default {
       assertFunctionNames: ['expect'],
     },
   ],
-  'vitest/prefer-lowercase-title': 'error',
+  // A title often starts with the name of the component under test, such as `describe('CoverPreview')`.
+  'vitest/prefer-lowercase-title': 'off',
   'vitest/no-commented-out-tests': 'error',
   'vitest/no-duplicate-hooks': 'error',
   'vitest/no-large-snapshots': 'warn',
