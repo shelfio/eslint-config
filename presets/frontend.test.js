@@ -289,6 +289,7 @@ test('defineFrontendConfig runs the rules of one test framework', async () => {
   assert.equal(severity(vitestConfig, 'vitest/prefer-called-exactly-once-with'), 0);
   assert.equal(severity(vitestConfig, 'vitest/prefer-lowercase-title'), 0);
   assert.equal(severity(jestConfig, 'jest/prefer-lowercase-title'), 0);
+  assert.equal(vitestConfig.rules['vitest/valid-expect'][1].maxArgs, 2);
   assert.ok('vi' in vitestConfig.languageOptions.globals);
   assert.ok(!('jest' in vitestConfig.languageOptions.globals));
   assert.throws(() => defineFrontendConfig({testFramework: 'mocha'}), /Unknown testFramework/);

@@ -27,6 +27,8 @@ export default {
   'vitest/prefer-todo': 'warn',
   'vitest/require-to-throw-message': 'warn',
   'vitest/valid-title': 'error',
+  // Vitest takes a failure message as the second argument: `expect(value, message)`.
+  'vitest/valid-expect': ['error', {maxArgs: 2}],
   'vitest/no-conditional-expect': 'off',
   // Their fixes change `toHaveBeenCalled()` and `toHaveBeenCalledOnce()` to checks for a call
   // without arguments, which breaks tests that call the mock with arguments.
