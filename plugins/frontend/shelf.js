@@ -1,4 +1,4 @@
-import {sourceFiles, testFiles} from '../../common/files.js';
+import {sourceFiles, testFiles, testSuites} from '../../common/files.js';
 import preferSWRMutation, {swrMutationPlugin} from '../../rules/prefer-swr-mutation.js';
 import noTestidOnlyTests, {testidOnlyTestsPlugin} from '../../rules/no-testid-only-tests.js';
 import noFixtureAsExpected, {fixtureExpectedPlugin} from '../../rules/no-fixture-as-expected.js';
@@ -6,6 +6,7 @@ import noLiteralRegex, {literalRegexPlugin} from '../../rules/no-literal-regex.j
 import noTernaryInCallPayload, {
   ternaryPayloadPlugin,
 } from '../../rules/no-ternary-in-call-payload.js';
+import noUiTestDoubles, {uiTestDoublesPlugin} from '../../rules/no-ui-test-doubles.js';
 
 export default [
   {
@@ -19,6 +20,7 @@ export default [
           ...ternaryPayloadPlugin.rules,
           ...literalRegexPlugin.rules,
           ...fixtureExpectedPlugin.rules,
+          ...uiTestDoublesPlugin.rules,
         },
       },
     },
@@ -33,5 +35,11 @@ export default [
     name: 'shelf/test-payloads',
     files: testFiles,
     rules: {'shelf/no-ternary-in-call-payload': ['error', {allowSingleLineArrowBodies: true}]},
+  },
+  {
+    // Not `testFiles`: shared mock files can hold doubles.
+    name: 'shelf/test-doubles',
+    files: testSuites,
+    rules: noUiTestDoubles,
   },
 ];

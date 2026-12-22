@@ -190,6 +190,14 @@ test('Shelf rejects test input as the expected value in test files only', async 
   assert.ok(!(await lint(source, 'src/View.tsx')).includes(rule));
 });
 
+test('Shelf rejects doubles of app UI in test suites and not in shared mock files', async () => {
+  const rule = 'shelf/no-ui-test-doubles';
+  const source = `vi.mock('./Header', () => ({Header: () => null}));`;
+
+  assert.ok((await lint(source, 'src/View.test.tsx')).includes(rule));
+  assert.ok(!(await lint(source, 'src/mocks.ts')).includes(rule));
+});
+
 test('compiler diagnostics are opt-in and execute when appended', async () => {
   const source = `
     import {useEffect, useState} from 'react';

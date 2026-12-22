@@ -231,6 +231,54 @@ To adopt the rule in a project with existing hits, record them in `eslint-suppre
 eslint . --suppress-rule shelf/no-fixture-as-expected
 ```
 
+## UI Test Doubles
+
+The frontend preset enforces `shelf/no-ui-test-doubles` in files with a `.test`, `.spec`, `_test`, or `_spec` suffix. The rule reports a module mock that replaces an app component, an app hook, or SWR. Such a test stays green when the real control, pending state, or rendered result breaks:
+
+```tsx
+// Incorrect
+vi.mock('swr', () => ({default: () => ({data: {name: 'Ada'}})}));
+vi.mock('./SaveButton', () => ({SaveButton: () => <button>Save</button>}));
+vi.mock('@/hooks/useProfile');
+```
+
+Render the real component, hook, and SWR. Mock the API method, router, or browser boundary instead:
+
+```tsx
+vi.mock('@/lib/api', () => ({ProfileApi: {get: vi.fn(), save: vi.fn()}}));
+
+vi.mocked(ProfileApi.get).mockResolvedValue({name: 'Ada'});
+render(<Profile />);
+await userEvent.click(await screen.findByRole('button', {name: 'Save'}));
+
+expect(await screen.findByText('Saved')).toBeVisible();
+```
+
+The rule checks `mock` and `doMock` of `vi` and `jest`, with a string or an `import('…')` specifier. It reports:
+
+- any mock of `swr` or `swr/*`;
+- a factory for a local module (`./`, `../`, `@/`, `~/`) that returns an object with a `use*` hook, or with a component set to a function or `vi.fn(function)`. A `default` export has the name of its module;
+- a factory for a package path that ends in `/data-hooks` and returns an object with a `use*` hook;
+- a local `use*` module mocked without a factory.
+
+Mocks of API objects, local helpers, and third-party components remain valid, and so do shared mock files. When a local module is itself a boundary, such as a browser bridge, list its exact specifier in `allow`:
+
+```js
+export default [
+  ...frontend,
+  {
+    files: ['**/*.test.{ts,tsx}'],
+    rules: {'shelf/no-ui-test-doubles': ['error', {allow: ['@/platform/useBridge']}]},
+  },
+];
+```
+
+To adopt the rule in a project with existing hits, run ESLint on the paths of your lint script, such as `src`. Record the hits in `eslint-suppressions.json` and fix them over time:
+
+```sh
+eslint src --suppress-rule shelf/no-ui-test-doubles
+```
+
 ## Rule inspection
 
 ```sh
