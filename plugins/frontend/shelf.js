@@ -1,13 +1,29 @@
 import {sourceFiles, testFiles} from '../../common/files.js';
 import preferSWRMutation, {swrMutationPlugin} from '../../rules/prefer-swr-mutation.js';
 import noTestidOnlyTests, {testidOnlyTestsPlugin} from '../../rules/no-testid-only-tests.js';
+import noTernaryInCallPayload, {
+  ternaryPayloadPlugin,
+} from '../../rules/no-ternary-in-call-payload.js';
 
 export default [
   {
     name: 'shelf/application-rules',
     files: sourceFiles,
-    plugins: {shelf: {rules: {...swrMutationPlugin.rules, ...testidOnlyTestsPlugin.rules}}},
-    rules: preferSWRMutation,
+    plugins: {
+      shelf: {
+        rules: {
+          ...swrMutationPlugin.rules,
+          ...testidOnlyTestsPlugin.rules,
+          ...ternaryPayloadPlugin.rules,
+        },
+      },
+    },
+    rules: {...preferSWRMutation, ...noTernaryInCallPayload},
   },
   {name: 'shelf/test-assertions', files: testFiles, rules: noTestidOnlyTests},
+  {
+    name: 'shelf/test-payloads',
+    files: testFiles,
+    rules: {'shelf/no-ternary-in-call-payload': ['error', {allowSingleLineArrowBodies: true}]},
+  },
 ];

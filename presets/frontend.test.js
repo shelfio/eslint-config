@@ -162,6 +162,18 @@ test('core Hooks and Shelf checks still execute with syntax-only parsing', async
   assert.ok(testRules.includes('shelf/no-testid-only-tests'));
 });
 
+test('Shelf requires named ternary results in call payloads and allows one-line test mocks', async () => {
+  const mock = `export const load = vi.fn(() => Promise.resolve({id: hit ? 'item-1' : null}));`;
+
+  assert.ok(
+    (await lint(`track({label: group ? group.label : 'All'});`, 'src/View.tsx')).includes(
+      'shelf/no-ternary-in-call-payload'
+    )
+  );
+  assert.ok((await lint(mock, 'src/View.tsx')).includes('shelf/no-ternary-in-call-payload'));
+  assert.ok(!(await lint(mock, 'src/View.test.tsx')).includes('shelf/no-ternary-in-call-payload'));
+});
+
 test('compiler diagnostics are opt-in and execute when appended', async () => {
   const source = `
     import {useEffect, useState} from 'react';

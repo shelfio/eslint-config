@@ -139,6 +139,36 @@ const {trigger: save, isMutating: isSaving} = useSWRMutation('save-content', () 
 
 Local UI state and asynchronous work that does not call a remote API remain valid.
 
+## Named call payloads
+
+Both presets enforce `shelf/no-ternary-in-call-payload`. The rule reports a ternary inside an object or array literal that is passed to a call or constructor, including nested fields, array entries, and conditional spreads:
+
+```ts
+// Incorrect
+updateTask({
+  id,
+  status: isDone ? 'closed' : 'open',
+  ...(ownerId ? {ownerId} : {}),
+});
+```
+
+Name the result in a const before the call, then pass it by shorthand or spread the named object. Keep omitted keys omitted:
+
+```ts
+const status = isDone ? 'closed' : 'open';
+const ownerFields = ownerId ? {ownerId} : {};
+
+updateTask({id, status, ...ownerFields});
+```
+
+A ternary passed directly as an argument, a standalone object, template interpolation, JSX props, and functions inside the payload remain valid. Each nested call is checked on its own. In test files, a call that is the whole body of a one-line arrow, such as `vi.fn(() => Promise.resolve({id: hit ? 'item-1' : null}))`, is allowed.
+
+To adopt the rule in a project with existing hits, record them in `eslint-suppressions.json` and fix them over time:
+
+```sh
+eslint . --suppress-rule shelf/no-ternary-in-call-payload
+```
+
 ## Rule inspection
 
 ```sh
