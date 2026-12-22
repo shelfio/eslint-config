@@ -30,6 +30,13 @@ test('the typescript config requires an expected error in toThrow', async () => 
   assert.equal((await resolvedRule(typescriptConfig, rule, 'src/index.test.ts'))[0], 2);
 });
 
+test('the typescript config rejects test input as the expected value in test files only', async () => {
+  const rule = 'shelf/no-fixture-as-expected';
+
+  assert.equal(await resolvedRule(typescriptConfig, rule), undefined);
+  assert.equal((await resolvedRule(typescriptConfig, rule, 'src/index.test.ts'))[0], 2);
+});
+
 test('the typescript config rejects regexes that hold only fixed text', async () => {
   const rule = 'shelf/no-literal-regex';
 

@@ -1,6 +1,7 @@
 import {sourceFiles, testFiles} from '../../common/files.js';
 import preferSWRMutation, {swrMutationPlugin} from '../../rules/prefer-swr-mutation.js';
 import noTestidOnlyTests, {testidOnlyTestsPlugin} from '../../rules/no-testid-only-tests.js';
+import noFixtureAsExpected, {fixtureExpectedPlugin} from '../../rules/no-fixture-as-expected.js';
 import noLiteralRegex, {literalRegexPlugin} from '../../rules/no-literal-regex.js';
 import noTernaryInCallPayload, {
   ternaryPayloadPlugin,
@@ -17,12 +18,17 @@ export default [
           ...testidOnlyTestsPlugin.rules,
           ...ternaryPayloadPlugin.rules,
           ...literalRegexPlugin.rules,
+          ...fixtureExpectedPlugin.rules,
         },
       },
     },
     rules: {...preferSWRMutation, ...noTernaryInCallPayload, ...noLiteralRegex},
   },
-  {name: 'shelf/test-assertions', files: testFiles, rules: noTestidOnlyTests},
+  {
+    name: 'shelf/test-assertions',
+    files: testFiles,
+    rules: {...noTestidOnlyTests, ...noFixtureAsExpected},
+  },
   {
     name: 'shelf/test-payloads',
     files: testFiles,
