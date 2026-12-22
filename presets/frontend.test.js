@@ -182,6 +182,14 @@ test('Shelf rejects regexes that hold only fixed text in source and test files',
   assert.ok(!(await lint(`track(path.replace(/\\/+$/, ''));`, 'src/View.tsx')).includes(rule));
 });
 
+test('Shelf rejects test input as the expected value in test files only', async () => {
+  const rule = 'shelf/no-fixture-as-expected';
+  const source = `const row = {id: 'row-1'}; save(row); expect(send).toHaveBeenCalledWith(row);`;
+
+  assert.ok((await lint(source, 'src/View.test.tsx')).includes(rule));
+  assert.ok(!(await lint(source, 'src/View.tsx')).includes(rule));
+});
+
 test('compiler diagnostics are opt-in and execute when appended', async () => {
   const source = `
     import {useEffect, useState} from 'react';

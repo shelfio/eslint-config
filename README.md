@@ -202,6 +202,35 @@ To adopt the rule in a project with existing hits, record them in `eslint-suppre
 eslint . --suppress-rule shelf/no-literal-regex
 ```
 
+## Independent expected values
+
+Both presets enforce `shelf/no-fixture-as-expected` in test files. The rule reports a const that holds plain data when the test passes it in as input and also expects it back. One edit or in-place mutation of the fixture then changes both sides of the assertion:
+
+```ts
+// Incorrect
+const rows = [{id: 'row-1', title: 'Refunds'}];
+
+load.mockResolvedValue(rows);
+expect(await listRows()).toEqual(rows);
+```
+
+Write the expected fields inline. Use `expect.any(Object)` for nested data that the test is not about:
+
+```ts
+const rows = [{id: 'row-1', title: 'Refunds'}];
+
+load.mockResolvedValue(rows);
+expect(await listRows()).toEqual([{id: 'row-1', title: 'Refunds'}]);
+```
+
+The rule checks the expected value of `toEqual`, `toStrictEqual`, `toMatchObject`, `toHaveBeenCalledWith`, `toHaveBeenLastCalledWith`, `toHaveBeenNthCalledWith`, `assert.deepEqual`, and `assert.deepStrictEqual`, including members, spreads, and nested fields. `toBe`, primitives, `it.each` parameters, constants that only assertions read, and round trips such as `expect(decode(encode(row))).toEqual(row)` remain valid. A const that holds a function, a call, or a `new` value, such as a mock or an `AbortSignal`, remains valid too. The rule does not see fixtures that come from a builder call or an import.
+
+To adopt the rule in a project with existing hits, record them in `eslint-suppressions.json` and fix them over time:
+
+```sh
+eslint . --suppress-rule shelf/no-fixture-as-expected
+```
+
 ## Rule inspection
 
 ```sh
