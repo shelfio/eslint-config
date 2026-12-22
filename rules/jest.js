@@ -26,7 +26,8 @@ export default {
   'jest/prefer-called-with': 'warn',
   'jest/prefer-spy-on': 'warn',
   'jest/prefer-todo': 'warn',
-  'jest/require-to-throw-message': 'warn',
+  // A bare `toThrow()` also passes on an unrelated error, such as a TypeError after the guard is removed.
+  'jest/require-to-throw-message': 'error',
   'jest/valid-title': 'error',
   'jest/no-conditional-expect': 'off',
   'jest/prefer-to-be': 'off',

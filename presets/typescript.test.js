@@ -24,6 +24,12 @@ test('the typescript config requires named ternary results in call payloads', as
   ]);
 });
 
+test('the typescript config requires an expected error in toThrow', async () => {
+  const rule = 'jest/require-to-throw-message';
+
+  assert.equal((await resolvedRule(typescriptConfig, rule, 'src/index.test.ts'))[0], 2);
+});
+
 test('the typescript config rejects regexes that hold only fixed text', async () => {
   const rule = 'shelf/no-literal-regex';
 

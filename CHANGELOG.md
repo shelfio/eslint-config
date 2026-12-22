@@ -2,6 +2,7 @@
 
 - **Breaking:** both presets enforce `shelf/no-ternary-in-call-payload`. It reports a ternary inside an object or array literal passed to a call or constructor, including nested fields, array entries, values such as `fallback ?? (c ? a : b)`, and conditional spreads written with `?:` or `&&`. Name the result in a const before the call. To keep the current hits, run `eslint . --suppress-rule shelf/no-ternary-in-call-payload`.
 - **Breaking:** both presets enforce `shelf/no-literal-regex`. It reports an inline regex that holds only fixed text, such as `/^job:/.test(id)`, `path.replace(/\/$/, '')`, or `expect(text).toMatch(/saved/)`. Use string methods and string matchers instead. To record the current hits in `eslint-suppressions.json`, run `eslint . --suppress-rule shelf/no-literal-regex`.
+- **Breaking:** `jest/require-to-throw-message` and `vitest/require-to-throw-message` are errors. A bare `toThrow()` passes on any error, so the test stays green when the guard it names is removed. Pass the expected message, a pattern or an error class. `not.toThrow()` does not change.
 
 ## 10.0.3
 
