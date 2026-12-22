@@ -23,3 +23,10 @@ test('the typescript config requires named ternary results in call payloads', as
     {allowSingleLineArrowBodies: true},
   ]);
 });
+
+test('the typescript config rejects regexes that hold only fixed text', async () => {
+  const rule = 'shelf/no-literal-regex';
+
+  assert.equal((await resolvedRule(typescriptConfig, rule))[0], 2);
+  assert.equal((await resolvedRule(typescriptConfig, rule, 'src/index.test.ts'))[0], 2);
+});

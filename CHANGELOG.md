@@ -1,6 +1,7 @@
 ## 11.0.0
 
 - **Breaking:** both presets enforce `shelf/no-ternary-in-call-payload`. It reports a ternary inside an object or array literal passed to a call or constructor, including nested fields, array entries, values such as `fallback ?? (c ? a : b)`, and conditional spreads written with `?:` or `&&`. Name the result in a const before the call. To keep the current hits, run `eslint . --suppress-rule shelf/no-ternary-in-call-payload`.
+- **Breaking:** both presets enforce `shelf/no-literal-regex`. It reports an inline regex that holds only fixed text, such as `/^job:/.test(id)`, `path.replace(/\/$/, '')`, or `expect(text).toMatch(/saved/)`. Use string methods and string matchers instead. To record the current hits in `eslint-suppressions.json`, run `eslint . --suppress-rule shelf/no-literal-regex`.
 
 ## 10.0.3
 

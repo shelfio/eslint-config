@@ -174,6 +174,14 @@ test('Shelf requires named ternary results in call payloads and allows one-line 
   assert.ok(!(await lint(mock, 'src/View.test.tsx')).includes('shelf/no-ternary-in-call-payload'));
 });
 
+test('Shelf rejects regexes that hold only fixed text in source and test files', async () => {
+  const rule = 'shelf/no-literal-regex';
+
+  assert.ok((await lint(`track(path.replace(/\\/$/, ''));`, 'src/View.tsx')).includes(rule));
+  assert.ok((await lint('expect(id).toMatch(/^job:/);', 'src/View.test.tsx')).includes(rule));
+  assert.ok(!(await lint(`track(path.replace(/\\/+$/, ''));`, 'src/View.tsx')).includes(rule));
+});
+
 test('compiler diagnostics are opt-in and execute when appended', async () => {
   const source = `
     import {useEffect, useState} from 'react';
@@ -304,7 +312,9 @@ test('defineFrontendConfig runs the rules of one test framework', async () => {
   assert.equal(vitestConfig.rules['vitest/valid-expect'][1].maxArgs, 2);
   assert.ok('vi' in vitestConfig.languageOptions.globals);
   assert.ok(!('jest' in vitestConfig.languageOptions.globals));
-  assert.throws(() => defineFrontendConfig({testFramework: 'mocha'}), /Unknown testFramework/);
+  assert.throws(() => defineFrontendConfig({testFramework: 'mocha'}), {
+    message: 'Unknown testFramework "mocha". Use "jest" or "vitest".',
+  });
 });
 
 test('the Vitest rules check tests that import from vitest', async () => {
