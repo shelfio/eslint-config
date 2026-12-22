@@ -3,13 +3,23 @@ import test from 'node:test';
 import {ESLint} from 'eslint';
 import typescriptConfig from './typescript.js';
 
-const resolvedRule = async (config, rule) => {
+const resolvedRule = async (config, rule, filePath = 'src/index.ts') => {
   const eslint = new ESLint({overrideConfigFile: true, overrideConfig: config});
-  const resolved = await eslint.calculateConfigForFile('src/index.ts');
+  const resolved = await eslint.calculateConfigForFile(filePath);
 
   return resolved.rules[rule];
 };
 
 test('the typescript config requires braces around every block', async () => {
   assert.deepEqual(await resolvedRule(typescriptConfig, 'curly'), [2, 'all']);
+});
+
+test('the typescript config requires named ternary results in call payloads', async () => {
+  const rule = 'shelf/no-ternary-in-call-payload';
+
+  assert.equal((await resolvedRule(typescriptConfig, rule))[0], 2);
+  assert.deepEqual(await resolvedRule(typescriptConfig, rule, 'src/index.test.ts'), [
+    2,
+    {allowSingleLineArrowBodies: true},
+  ]);
 });

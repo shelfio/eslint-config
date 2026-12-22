@@ -1,3 +1,7 @@
+## 11.0.0
+
+- **Breaking:** both presets enforce `shelf/no-ternary-in-call-payload`. It reports a ternary inside an object or array literal passed to a call or constructor, including nested fields, array entries, and conditional spreads. Name the result in a const before the call. To keep the current hits, run `eslint . --suppress-rule shelf/no-ternary-in-call-payload`.
+
 ## 10.0.3
 
 - Let `vitest/valid-expect` take a failure message as the second argument: `expect(value, message)`.
