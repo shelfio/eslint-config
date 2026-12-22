@@ -171,6 +171,37 @@ To adopt the rule in a project with existing hits, record them in `eslint-suppre
 eslint . --suppress-rule shelf/no-ternary-in-call-payload
 ```
 
+## Fixed text without regexes
+
+Both presets enforce `shelf/no-literal-regex`. The rule reports an inline regex that holds only fixed text, with an optional leading `^` and trailing `$`:
+
+```ts
+// Incorrect
+const isJob = /^job:/.test(id);
+const base = url.replace(/\/$/, '');
+const slug = name.replace(/-/g, '_');
+expect(message).toMatch(/saved/);
+assert.throws(run, /Missing key/);
+```
+
+Use string methods, string matchers, or the full error message instead:
+
+```ts
+const isJob = id.startsWith('job:');
+const base = url.endsWith('/') ? url.slice(0, -1) : url;
+const slug = name.replaceAll('-', '_');
+expect(message).toContain('saved');
+assert.throws(run, {message: 'Missing key "id"'});
+```
+
+The rule checks `.test()`, `.replace()`, `.replaceAll()`, `.split()`, `toMatch`, `toThrow`, `toThrowError`, `expect.stringMatching`, and `assert.match`, `doesNotMatch`, `throws`, and `rejects`. A regex with a quantifier, class, group, alternation, or the `i`, `m`, `s`, or `y` flag remains valid. `String#match`, `new RegExp`, and other APIs that take a regex, such as `getByText`, remain valid too.
+
+To adopt the rule in a project with existing hits, record them in `eslint-suppressions.json` and fix them over time:
+
+```sh
+eslint . --suppress-rule shelf/no-literal-regex
+```
+
 ## Rule inspection
 
 ```sh
