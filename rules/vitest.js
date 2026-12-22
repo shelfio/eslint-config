@@ -25,7 +25,8 @@ export default {
   'vitest/no-test-return-statement': 'warn',
   'vitest/prefer-spy-on': 'warn',
   'vitest/prefer-todo': 'warn',
-  'vitest/require-to-throw-message': 'warn',
+  // A bare `toThrow()` also passes on an unrelated error, such as a TypeError after the guard is removed.
+  'vitest/require-to-throw-message': 'error',
   'vitest/valid-title': 'error',
   // Vitest takes a failure message as the second argument: `expect(value, message)`.
   'vitest/valid-expect': ['error', {maxArgs: 2}],

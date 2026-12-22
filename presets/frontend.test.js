@@ -305,6 +305,8 @@ test('defineFrontendConfig runs the rules of one test framework', async () => {
   assert.equal(severity(jestConfig, 'vitest/no-focused-tests'), 0);
   assert.equal(severity(vitestConfig, 'vitest/no-focused-tests'), 2);
   assert.equal(severity(vitestConfig, 'jest/no-focused-tests'), 0);
+  assert.equal(severity(jestConfig, 'jest/require-to-throw-message'), 2);
+  assert.equal(severity(vitestConfig, 'vitest/require-to-throw-message'), 2);
   assert.equal(severity(vitestConfig, 'vitest/prefer-called-with'), 0);
   assert.equal(severity(vitestConfig, 'vitest/prefer-called-exactly-once-with'), 0);
   assert.equal(severity(vitestConfig, 'vitest/prefer-lowercase-title'), 0);
@@ -334,3 +336,27 @@ describe('Suite', () => {
 
   assert.ok(rules.includes('vitest/consistent-test-it'));
 });
+
+for (const testFramework of ['jest', 'vitest']) {
+  test(`the ${testFramework} rules require an expected error in toThrow`, async () => {
+    const rule = `${testFramework}/require-to-throw-message`;
+    const config = defineFrontendConfig({testFramework});
+    const lintAssertion = assertion =>
+      lint(`it('rejects', async () => { ${assertion} });`, 'src/run.test.ts', config);
+
+    for (const assertion of [
+      'expect(() => run()).toThrow();',
+      'await expect(run()).rejects.toThrow();',
+    ]) {
+      assert.ok((await lintAssertion(assertion)).includes(rule), assertion);
+    }
+
+    for (const assertion of [
+      `expect(() => run()).toThrow('Not found');`,
+      'expect(() => run()).toThrow(TypeError);',
+      'expect(() => run()).not.toThrow();',
+    ]) {
+      assert.ok(!(await lintAssertion(assertion)).includes(rule), assertion);
+    }
+  });
+}
