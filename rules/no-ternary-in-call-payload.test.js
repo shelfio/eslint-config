@@ -26,6 +26,7 @@ const ruleTester = new RuleTester({
 });
 
 const named = {messageId: 'named'};
+const namedSpread = {messageId: 'namedSpread'};
 
 ruleTester.run('no-ternary-in-call-payload', noTernaryPayloadRule, {
   valid: [
@@ -41,6 +42,7 @@ ruleTester.run('no-ternary-in-call-payload', noTernaryPayloadRule, {
     `,
     'f({k: compute(c ? 1 : 2)});',
     'f([a, b], {k: value});',
+    'f({k: a && b, ...(fields ?? {})});',
     {
       code: "const loadItem = vi.fn(() => Promise.resolve({id: hit ? 'item-1' : null}));",
       options: [{allowSingleLineArrowBodies: true}],
@@ -55,6 +57,10 @@ ruleTester.run('no-ternary-in-call-payload', noTernaryPayloadRule, {
     {code: 'f([c ? 1 : 2]);', errors: [named]},
     {code: 'f({k: (c ? 1 : 2) as number} satisfies Payload);', errors: [named]},
     {code: 'f({a: g({b: c ? 1 : 2})});', errors: [named]},
+    {code: 'f({k: fallback ?? (c ? 1 : 2)});', errors: [named]},
+    {code: 'f({k: (c ? a : b).id, n: -(c ? 1 : 2)});', errors: [named, named]},
+    {code: 'f({...(id && {id})});', errors: [namedSpread]},
+    {code: 'new C({...(c !== undefined && {c})});', errors: [namedSpread]},
     {
       code: `
         createRunner({
