@@ -23,7 +23,7 @@ export default [...tsConfig];
 ```
 
 The preset is composed from named modules in `plugins/backend/`: Lodash, TypeScript,
-JavaScript, imports, stylistic, and Jest.
+JavaScript, imports, stylistic, Jest, and Shelf rules.
 
 ### Frontend
 
@@ -141,7 +141,7 @@ Local UI state and asynchronous work that does not call a remote API remain vali
 
 ## Named call payloads
 
-Both presets enforce `shelf/no-ternary-in-call-payload`. The rule reports a ternary inside an object or array literal that is passed to a call or constructor, including nested fields, array entries, and conditional spreads:
+Both presets enforce `shelf/no-ternary-in-call-payload`. The rule reports a ternary inside an object or array literal that is passed to a call or constructor, including nested fields, array entries, values such as `fallback ?? (c ? a : b)`, and conditional spreads written with `?:` or `&&`:
 
 ```ts
 // Incorrect
@@ -149,6 +149,7 @@ updateTask({
   id,
   status: isDone ? 'closed' : 'open',
   ...(ownerId ? {ownerId} : {}),
+  ...(dueAt && {dueAt}),
 });
 ```
 
@@ -157,8 +158,9 @@ Name the result in a const before the call, then pass it by shorthand or spread 
 ```ts
 const status = isDone ? 'closed' : 'open';
 const ownerFields = ownerId ? {ownerId} : {};
+const dueFields = dueAt ? {dueAt} : {};
 
-updateTask({id, status, ...ownerFields});
+updateTask({id, status, ...ownerFields, ...dueFields});
 ```
 
 A ternary passed directly as an argument, a standalone object, template interpolation, JSX props, and functions inside the payload remain valid. Each nested call is checked on its own. In test files, a call that is the whole body of a one-line arrow, such as `vi.fn(() => Promise.resolve({id: hit ? 'item-1' : null}))`, is allowed.
