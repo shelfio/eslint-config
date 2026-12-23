@@ -43,3 +43,23 @@ test('the typescript config rejects regexes that hold only fixed text', async ()
   assert.equal((await resolvedRule(typescriptConfig, rule))[0], 2);
   assert.equal((await resolvedRule(typescriptConfig, rule, 'src/index.test.ts'))[0], 2);
 });
+
+test('the typescript config allows four parameters at most', async () => {
+  const rule = '@typescript-eslint/max-params';
+
+  assert.deepEqual(await resolvedRule(typescriptConfig, rule), [2, {max: 4}]);
+  assert.deepEqual(await resolvedRule(typescriptConfig, rule, 'src/index.test.ts'), [2, {max: 4}]);
+});
+
+test('the typescript config rejects placeholder arguments and lets tests pass them to imports', async () => {
+  const rule = 'shelf/no-placeholder-arguments';
+
+  assert.deepEqual(await resolvedRule(typescriptConfig, rule), [
+    2,
+    {allowImported: false, modules: []},
+  ]);
+  assert.deepEqual(await resolvedRule(typescriptConfig, rule, 'src/index.test.ts'), [
+    2,
+    {allowImported: true, modules: []},
+  ]);
+});

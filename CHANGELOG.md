@@ -1,3 +1,8 @@
+## 12.0.0
+
+- **Breaking:** `typescript.js` enforces `@typescript-eslint/max-params` with a maximum of 4, as `frontend.js` does. Take the other inputs as one named options object. If your config enables the core `max-params` rule, remove it: both rules report the same function. To record the current hits in `eslint-suppressions.json`, run `eslint . --suppress-rule @typescript-eslint/max-params`.
+- **Breaking:** both presets enforce `shelf/no-placeholder-arguments`. It reports an `undefined` argument before a later argument, such as `loadReport(id, undefined, {limit})`, when the function comes from a local module or is in the same file with an optional parameter there. Take the optional inputs as one named options object. It also reports `setTimeout(ms, undefined, {signal})` from `timers/promises`: use `scheduler.wait(ms, {signal})`. Test files can pass `undefined` to imported functions. List other import prefixes of local modules in the `modules` option. To record the current hits, run `eslint . --suppress-rule shelf/no-placeholder-arguments`.
+
 ## 11.0.0
 
 - **Breaking:** both presets enforce `shelf/no-ternary-in-call-payload`. It reports a ternary inside an object or array literal passed to a call or constructor, including nested fields, array entries, values such as `fallback ?? (c ? a : b)`, and conditional spreads written with `?:` or `&&`. Name the result in a const before the call. To keep the current hits, run `eslint . --suppress-rule shelf/no-ternary-in-call-payload`.
