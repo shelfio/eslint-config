@@ -39,20 +39,45 @@ const isSignalOnly = node =>
   !node.properties[0].computed &&
   node.properties[0].key?.name === 'signal';
 
+// Returns the value that `const name = value` defines.
+const getConstValue = ({type, node, parent}) =>
+  type === 'Variable' && parent.kind === 'const' && node.id.type === 'Identifier'
+    ? unwrap(node.init)
+    : null;
+
 // Returns the function that `function name() {}` or `const name = () => {}` defines.
-const getFunction = ({type, node, parent}) => {
-  if (type === 'FunctionName') {
-    return node;
+const getFunction = definition => {
+  if (definition.type === 'FunctionName') {
+    return definition.node;
   }
 
-  if (type !== 'Variable' || parent.kind !== 'const' || node.id.type !== 'Identifier') {
-    return null;
-  }
+  const value = getConstValue(definition);
 
-  const init = unwrap(node.init);
-
-  return functionTypes.has(init?.type) ? init : null;
+  return functionTypes.has(value?.type) ? value : null;
 };
+
+const isSpread = node => node?.type === 'SpreadElement';
+
+// Returns how many parameters an argument fills, or NaN for a spread of unknown length.
+const countValues = (argument, scope) => {
+  if (!isSpread(argument)) {
+    return 1;
+  }
+
+  const spread = unwrap(argument.argument);
+  const [definition] = findVariable(scope, spread.name)?.defs ?? [];
+  const array = definition ? getConstValue(definition) : spread;
+
+  return array?.type === 'ArrayExpression' && !array.elements.some(isSpread)
+    ? array.elements.length
+    : NaN;
+};
+
+// A spread before the argument moves it to a later parameter.
+const getPosition = (node, call, scope) =>
+  call.arguments
+    .slice(0, call.arguments.indexOf(node))
+    .reduce((position, argument) => position + countValues(argument, scope), 0);
 
 const hasOptionalParameter = (definition, index) => {
   // The `this` parameter of TypeScript takes no argument.
@@ -125,7 +150,9 @@ export const noPlaceholderRule = {
         return;
       }
 
-      const skipped = placeholders.find(node => canSkip(definitions, call.arguments.indexOf(node)));
+      const skipped = placeholders.find(node =>
+        canSkip(definitions, getPosition(node, call, scope))
+      );
 
       if (skipped) {
         context.report({node: skipped, messageId: 'placeholder'});

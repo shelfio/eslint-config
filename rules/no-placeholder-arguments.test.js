@@ -67,6 +67,14 @@ ruleTester.run('no-placeholder-arguments', noPlaceholderRule, {
     `function build(id: string, owner: string | undefined, limit: number): void;
      function build(id: string, owner?: string, limit?: number) {}
      build('a', undefined, 5);`,
+    // A spread moves the argument to a required parameter, or its length is unknown.
+    `function build(id = 'a', team = 'b', owner: string | undefined, limit = 5) {}
+     build(...(['a', 'b'] as const), undefined, 5);`,
+    `function build(id: string, owner?: string, limit = 5) {}
+     build(...getKey(), undefined, 5);`,
+    `function build(id: string, owner?: string, limit = 5) {}
+     const key = [...ids] as const;
+     build(...key, undefined, 5);`,
     // The callee is not a function that the file defines.
     `const run = (build, owner?: string) => build(id, undefined, 5);`,
     `const {build = (id, owner = '', limit = 5) => {}} = tools; build('a', undefined, 5);`,
@@ -107,6 +115,12 @@ ruleTester.run('no-placeholder-arguments', noPlaceholderRule, {
       build('a', undefined, 5);`),
     placeholder(`function build(id: string, owner: string | undefined, team?: string, limit = 5) {}
       build('a', undefined, undefined, 5);`),
+    // A spread before the placeholder fills several parameters.
+    placeholder(`function build(id: string, count: number, owner?: string, limit = 5) {}
+      const key: [string, number] = ['a', 1];
+      build(...key, undefined, 5);`),
+    placeholder(`function build(id: string, count: number, owner?: string, limit = 5) {}
+      build(...(['a', 1] as const), undefined, 5);`),
     {
       ...placeholder(`const build = (id: string, owner?: string, limit?: number) => {};
         build('a', undefined, 5);`),
