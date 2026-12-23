@@ -198,6 +198,16 @@ test('Shelf rejects doubles of app UI in test suites and not in shared mock file
   assert.ok(!(await lint(source, 'src/mocks.ts')).includes(rule));
 });
 
+test('Shelf rejects placeholder arguments and lets tests pass them to imports', async () => {
+  const rule = 'shelf/no-placeholder-arguments';
+  const imported = `import {load} from './load'; load('a', undefined, 5);`;
+  const local = `const load = (id: string, owner?: string, limit = 5) => {}; load('a', undefined, 5);`;
+
+  assert.ok((await lint(imported, 'src/View.tsx')).includes(rule));
+  assert.ok(!(await lint(imported, 'src/View.test.tsx')).includes(rule));
+  assert.ok((await lint(local, 'src/View.test.tsx')).includes(rule));
+});
+
 test('compiler diagnostics are opt-in and execute when appended', async () => {
   const source = `
     import {useEffect, useState} from 'react';

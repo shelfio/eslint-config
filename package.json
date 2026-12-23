@@ -1,6 +1,6 @@
 {
   "name": "@shelf/eslint-config",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "description": "ESLint and Oxfmt config for Shelf projects",
   "license": "MIT",
   "repository": "shelfio/eslint-config",

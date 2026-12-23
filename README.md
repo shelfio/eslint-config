@@ -279,6 +279,64 @@ To adopt the rule in a project with existing hits, run ESLint on the paths of yo
 eslint src --suppress-rule shelf/no-ui-test-doubles
 ```
 
+## Named optional inputs
+
+Both presets allow at most four parameters (`@typescript-eslint/max-params`) and enforce `shelf/no-placeholder-arguments`. The rule reports an `undefined` argument that a call passes only to reach a later argument:
+
+```ts
+// Incorrect
+import {setTimeout} from 'node:timers/promises';
+import {loadReport} from './load-report';
+
+const formatPrice = (amount: number, currency = 'USD', digits = 2) => {};
+
+await loadReport(id, undefined, {limit: 5});
+await setTimeout(500, undefined, {signal});
+formatPrice(10, undefined, 0);
+```
+
+Take the optional inputs as one named options object. For a timer, use `scheduler.wait`:
+
+```ts
+import {scheduler} from 'node:timers/promises';
+import {loadReport} from './load-report';
+
+const formatPrice = (amount: number, {currency = 'USD', digits = 2} = {}) => {};
+
+await loadReport(id, {limit: 5});
+await scheduler.wait(500, {signal});
+formatPrice(10, {digits: 0});
+```
+
+The rule checks calls of a plain name that is:
+
+- imported from a local module (`./`, `../`, `@/`, `~/`, `src/`). In test files these calls are allowed, because `undefined` is often the case under test;
+- a function of the same file whose parameter there is optional or has a default;
+- `setTimeout` from `timers/promises`, under any local name, when its options hold only `signal`.
+
+Method calls, constructors, package imports, a trailing `undefined`, and a required `T | undefined` parameter of a function in the same file remain valid. When the project has other import prefixes for its own modules, list them in `modules`. Keep `allowImported` for test files:
+
+```js
+const modules = ['#lib/'];
+
+export default [
+  ...tsConfig,
+  {rules: {'shelf/no-placeholder-arguments': ['error', {modules}]}},
+  {
+    files: ['**/*.test.ts'],
+    rules: {'shelf/no-placeholder-arguments': ['error', {modules, allowImported: true}]},
+  },
+];
+```
+
+If your config enables the core `max-params` rule, remove it: both rules report the same function.
+
+To adopt the rules in a project with existing hits, record them in `eslint-suppressions.json` and fix them over time:
+
+```sh
+eslint . --suppress-rule @typescript-eslint/max-params --suppress-rule shelf/no-placeholder-arguments
+```
+
 ## Rule inspection
 
 ```sh

@@ -13,6 +13,7 @@ export default [
       '@typescript-eslint/ban-ts-comment': 'warn',
       '@typescript-eslint/no-non-null-assertion': 'off',
       ...typescriptRules,
+      '@typescript-eslint/max-params': ['error', {max: 4}],
       '@typescript-eslint/no-explicit-any': 'warn',
     },
   },
